@@ -1,0 +1,1686 @@
+<!DOCTYPE html>   
+<html lang="pt-BR">   
+<head>   
+    <meta charset="UTF-8">   
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   
+    <title>iGreen Energy - Economize até 15% na conta de luz</title>   
+    <!-- BOOTSTRAP 5.3 + FONT AWESOME -->   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">   
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">   
+    <style>   
+        /* Variáveis de Cores iGreen */   
+        :root {   
+            --verde-igreen: #2C7A5F;   
+            --verde-claro: #00A859;   
+            --laranja-igreen: #FF8C00;   
+            --cinza-faq: #f8f9fa; /* Cor de fundo para o FAQ */   
+            --borda-faq: #dee2e6; /* Cor da borda para o FAQ */   
+            --fundo-secundario: #e9ecef; /* Um cinza mais claro para seções */   
+            --fundo-pagina-claro: #e6ffe6; /* Novo verde claro para o fundo da página */   
+            
+            /* NOVAS VARIÁVEIS DE FUNDO GRADIENTE */
+            --fundo-gradiente-suave: linear-gradient(135deg, #e6f7ef, #f0fdf4);
+            --fundo-gradiente-card: linear-gradient(180deg, #ffffff, #f7fbf9);
+            --fundo-claro-claro: #f0fdf4; /* Um verde sólido e bem claro */
+        }   
+   
+        /* Base e Tipografia */   
+        body {   
+            font-family: 'Segoe UI', Roboto, sans-serif;   
+            color: #333;   
+            background-color: var(--fundo-pagina-claro); /* Fundo verde claro para o corpo */   
+        }   
+        h1, h2, h3, h4, h5, h6 {   
+            color: var(--verde-igreen); /* Títulos com a cor principal da iGreen */   
+            font-weight: 700;   
+        }   
+        /* Top Bar para Redes Sociais */   
+        .top-bar {   
+            background-color: var(--verde-igreen);   
+            color: white;   
+            padding: 5px 0;   
+            font-size: 0.9rem;   
+        }   
+   
+        .top-bar .social-icons a {   
+            color: white;   
+            margin-left: 15px;   
+            transition: color 0.3s ease;   
+        }   
+   
+        .top-bar .social-icons a:hover {   
+            color: var(--laranja-igreen);   
+        }   
+   
+        /* HEADER COM IMAGEM WIX DA IGREEN */   
+        .header-image {   
+            /* 
+            ================================================================
+            IMPORTANTE: IMAGEM DE FUNDO DO HEADER - FLORESTA COM LOGO IGREEN
+            ================================================================
+            
+            Esta é a imagem de floresta com o logo iGreen em estilo marca d'água
+            que você solicitou para reproduzir. Atualmente estamos usando a imagem
+            do Wix como está abaixo, mas você pode substituir por sua própria imagem:
+            
+            1. Para manter a imagem atual: não precisa alterar nada
+            2. Para usar sua própria imagem: substitua a URL abaixo pelo caminho
+               da sua imagem (relativo ou absoluto)
+            3. Dimensões recomendadas: 1920x600px ou superior para melhor qualidade
+            4. Formato recomendado: JPG, PNG ou WebP para melhor compressão
+            
+            Exemplo de substituição:
+            background-image: url('images/seu-header-floresta.jpg');
+            ou
+            background-image: url('https://seusite.com/images/header.jpg');
+            */
+            background-image: url('https://static.wixstatic.com/media/11062b_d578b9d4ffba48c68d086ec29fe9e6f0f000.jpg/v1/fill/w_1351,h_324,al_c,q_85,usm_0.33_1.00_0.00,enc_avif,quality_auto/11062b_d578b9d4ffba48c68d086ec29fe9e6f0f000.jpg');   
+            background-size: cover;   
+            background-position: center;   
+            height: 450px; /* Aumentado um pouco a altura */   
+            position: relative;   
+            display: flex;   
+            align-items: center;   
+            justify-content: center; /* Centraliza o conteúdo horizontalmente */   
+        }   
+   
+        .header-overlay {   
+            position: absolute;   
+            top: 0;   
+            left: 0;   
+            right: 0;   
+            bottom: 0;   
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)); /* Gradiente mais forte para contraste */   
+            color: white;   
+            padding: 60px 20px 40px;   
+            display: flex;   
+            flex-direction: column;   
+            justify-content: center;   
+            align-items: center; /* Centraliza o conteúdo verticalmente também */   
+            text-align: center;   
+        }   
+   
+        .header-image h1 {   
+            font-size: 3.2rem; /* Ajuste no tamanho da fonte */   
+            line-height: 1.2;   
+            color: white; /* Cor branca para o título no overlay */   
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Sombra para destaque */   
+        }   
+   
+        .header-image .lead {   
+            font-size: 1.5rem;   
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);   
+        }   
+   
+        @media (min-width: 768px) {   
+            .header-image h1 {   
+                font-size: 4.5rem;   
+            }   
+        }   
+   
+        /* Logo no Header */   
+        .header-logo {   
+            position: absolute;   
+            top: 15px; /* Ajustado para ficar na parte superior */   
+            left: 20px;   
+            z-index: 10;   
+        }   
+        .header-logo img {   
+            max-height: 75px; /* Aumentado o tamanho do logo */   
+            width: auto;   
+            background-color: rgba(255, 255, 255, 0.95); /* Fundo mais opaco */   
+            padding: 8px 15px; /* Mais padding */   
+            border-radius: 8px; /* Mais arredondado */   
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);   
+        }   
+   
+        /* Botão Flutuante do Chatbot */   
+        .chatbot-toggle {   
+            position: fixed;   
+            bottom: 30px;   
+            right: 30px;   
+            border-radius: 50%;   
+            width: 65px; /* Levemente maior */   
+            height: 65px; /* Levemente maior */   
+            color: white;   
+            text-decoration: none;   
+            display: flex;   
+            align-items: center;   
+            justify-content: center;   
+            box-shadow: 0 6px 25px rgba(0,168,89,0.5); /* Sombra mais pronunciada */   
+            z-index: 1050;   
+            transition: all 0.3s ease;   
+            font-size: 30px; /* Ícone maior */   
+            background: var(--verde-claro);   
+            border: 3px solid white; /* Borda mais grossa */   
+            /* ALTERADO: Nome do arquivo corrigido conforme solicitado */   
+            background-image: url('images/GreeMEbotOf.png');   
+            background-size: 80% !important; /* Ajuste o tamanho da imagem dentro do botão */   
+            background-repeat: no-repeat !important;   
+            background-position: center !important;   
+        }   
+   
+        .chatbot-toggle i {   
+            display: none; /* Oculta o ícone de robô padrão do Font Awesome */   
+        }   
+   
+        .chatbot-toggle:hover {   
+            transform: scale(1.15); /* Mais destaque no hover */   
+            color: white;   
+            text-decoration: none;   
+            box-shadow: 0 8px 30px rgba(0,168,89,0.7);   
+            animation: bounce 0.8s infinite alternate;   
+        }   
+   
+        @keyframes bounce {   
+            from {   
+                transform: translateY(0) scale(1.15);   
+            }   
+            to {   
+                transform: translateY(-10px) scale(1.15);   
+            }   
+        }   
+   
+        /* Rodapé */   
+        footer {   
+            background: var(--verde-igreen);   
+            color: white;   
+            padding: 40px 0 20px;   
+            position: relative;   
+            font-size: 0.9rem;   
+        }   
+        footer .social-icons {   
+            margin-bottom: 20px;   
+        }   
+        footer .social-icons a {   
+            color: white;   
+            margin: 0 12px; /* Espaçamento maior */   
+            font-size: 1.6em; /* Ícones maiores */   
+            transition: color 0.3s ease;   
+        }   
+        footer .social-icons a:hover {   
+            color: var(--laranja-igreen);   
+        }   
+   
+        .footer-emails {   
+            margin-top: 10px;   
+            margin-bottom: 20px;   
+            font-size: 1em;   
+        }   
+        .footer-emails a {   
+            color: rgba(255,255,255,0.9);   
+            text-decoration: none;   
+            margin: 0 8px;   
+        }   
+        .footer-emails a:hover {   
+            color: white;   
+            text-decoration: underline;   
+        }   
+        .footer-bottom-info {   
+            font-size: 1.1em; /* Aumentado de 0.85em para 1.1em */  
+            color: rgba(255,255,255,0.95); /* Aumentado de 0.7 para 0.95 para mais visibilidade */  
+            margin-top: 20px;   
+        }   
+        .footer-bottom-info a {   
+            color: rgba(255,255,255,0.9);   
+            text-decoration: none;   
+        }   
+        .footer-bottom-info a:hover {   
+            color: white;   
+            text-decoration: underline;   
+        }   
+        /* Classe específica para os créditos do desenvolvedor com fonte menor e mais discreta - MELHORADA */
+        .developer-credits {
+            font-size: 0.65rem; /* Reduzido de 0.7em para 0.65rem */
+            color: rgba(255,255,255,0.45); /* Reduzido de 60% para 45% de opacidade */
+            margin-top: 5px;
+            line-height: 1.3; /* Espaçamento de linha reduzido */
+        }
+        
+        .developer-credits a {
+            color: rgba(255,255,255,0.45); /* Mesma cor do texto */
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .developer-credits a:hover {
+            color: rgba(255,255,255,0.6); /* Hover mais sutil */
+        }
+        
+        /* MELHORIA: Link do desenvolvedor com o mesmo estilo dos créditos */
+        .developer-link {
+            font-size: 0.65rem; /* Mesmo tamanho dos créditos */
+            color: rgba(255,255,255,0.45) !important; /* Mesma cor dos créditos */
+            text-decoration: none !important;
+            transition: color 0.2s ease;
+        }
+
+        .developer-link:hover {
+            color: rgba(255,255,255,0.6) !important; /* Hover mais sutil */
+            text-decoration: none !important;
+        }
+        
+        /* CHATBOT */   
+        .chatbot-container {   
+            position: fixed;   
+            bottom: 100px;   
+            right: 30px;   
+            width: 370px;   
+            height: 520px;   
+            background: white;   
+            border-radius: 18px;   
+            box-shadow: 0 12px 45px rgba(0,0,0,0.35);   
+            z-index: 1060;   
+            display: none;   
+            flex-direction: column;   
+            overflow: hidden;   
+            border: 1px solid #ddd; /* Borda leve para o container do chatbot - mantida a cor original para não ser laranja */   
+        }   
+        .chatbot-header {   
+            background: var(--verde-igreen);   
+            color: white;   
+            padding: 18px 20px; /* Ajuste o padding */   
+            text-align: left; /* Alinhar texto à esquerda */   
+            font-weight: bold;   
+            border-top-left-radius: 18px;   
+            border-top-right-radius: 18px;   
+            display: flex;   
+            align-items: center;   
+            justify-content: space-between;   
+            font-size: 1.1em;   
+            position: relative;   
+            overflow: hidden; /* Para garantir que o pseudo-elemento não vaze */   
+            /* CORREÇÃO: Caminho ajustado para ser relativo à pasta raiz do projeto. */   
+            background-image: url('images/igreenMEchatbotOf-bg.png');   
+            background-size: cover;   
+            background-position: center;   
+        }   
+        /* Adiciona a imagem do robô no header do chatbot, conforme igreenMEchatbotOf.png */   
+        .chatbot-header::before {   
+            content: '';   
+            /* CORREÇÃO: Caminho ajustado para ser relativo à pasta raiz do projeto. */   
+            background-image: url('images/igreenMEchatbotOf-header-icon.png');   
+            background-size: contain;   
+            background-repeat: no-repeat;   
+            background-position: center;   
+            position: absolute;   
+            left: 15px; /* Posição à esquerda do texto */   
+            top: 50%;   
+            transform: translateY(-50%);   
+            width: 40px; /* Ajuste o tamanho do ícone do robô */   
+            height: 40px;   
+            z-index: 1; /* Garante que o ícone fique na frente */   
+        }   
+        .chatbot-header span {   
+            margin-left: 50px; /* Ajusta o texto para não sobrepor o ícone */   
+            flex-grow: 1; /* Permite que o texto ocupe o espaço restante */   
+            text-align: center; /* Centraliza o texto "iGreenME" */   
+        }   
+        .chatbot-header i.fa-robot {   
+            display: none; /* Oculta o ícone de robô padrão do Font Awesome */   
+        }   
+        .chatbot-close-btn {   
+            background: none;   
+            border: none;   
+            color: rgba(255, 255, 255, 0.9);   
+            font-size: 1.6em;   
+            cursor: pointer;   
+            padding: 0 5px;   
+            transition: color 0.3s ease;   
+        }   
+        .chatbot-close-btn:hover {   
+            color: white;   
+        }   
+        .chatbot-messages {   
+            flex: 1;   
+            padding: 20px;   
+            overflow-y: auto;   
+            background: var(--fundo-claro-claro); /* ALTERADO: Fundo verde claro */
+        }   
+        .chatbot-input {   
+            padding: 15px;   
+            border-top: 1px solid #eee;   
+            background-color: var(--fundo-claro-claro); /* ALTERADO: Fundo verde claro */   
+            display: flex;   
+            flex-direction: column; /* Alterado para flex-direction: column para acomodar o texto de aviso */
+            align-items: center;   
+        }   
+        .chatbot-input .form-control {   
+            border-radius: 20px; /* Mais arredondado */   
+            padding: 10px 15px;   
+            border: 1px solid var(--verde-claro);   
+            /* MELHORIA: Ajustado para permitir múltiplas linhas */
+            min-height: 45px;
+            max-height: 120px;
+            resize: none;
+        }   
+        .chatbot-input .btn-success {   
+            border-radius: 50%; /* Botão redondo */   
+            width: 45px;   
+            height: 45px;   
+            display: flex;   
+            align-items: center;   
+            justify-content: center;   
+            margin-left: 10px;   
+            flex-shrink: 0; /* Evita que o botão encolha */   
+        }   
+        .chatbot-input .btn-success i {   
+            font-size: 1.2em;   
+        }   
+        .message {   
+            margin-bottom: 15px;   
+            padding: 12px 18px;   
+            border-radius: 25px; /* Mais arredondado */   
+            max-width: 80%; /* Ajustado para deixar um pouco mais de espaço */   
+            word-wrap: break-word;   
+            line-height: 1.5;   
+            font-size: 0.95em;   
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Sombra suave para os balões */   
+        }   
+        .user-message {   
+            background: var(--laranja-igreen);   
+            color: white;   
+            margin-left: auto;   
+            text-align: right;   
+            border-bottom-right-radius: 5px; /* Borda pontuda para o balão do usuário */   
+            border-top-right-radius: 25px;   
+            border-bottom-left-radius: 25px;   
+            border-top-left-radius: 25px;   
+        }   
+        .bot-message {   
+            background: #e0e0e0; /* Cor de fundo mais clara para o bot */   
+            color: #333;   
+            border-top-left-radius: 5px; /* Borda pontuda para o balão do bot */   
+            border-top-right-radius: 25px;   
+            border-bottom-left-radius: 25px;   
+            border-bottom-right-radius: 25px;   
+        }   
+        /* MELHORIA: Indicador de digitação do chatbot */   
+        .typing-indicator {   
+            display: flex;   
+            align-items: center;   
+            padding: 12px 18px;   
+            background: #e0e0e0;   
+            border-radius: 25px;   
+            max-width: 80%;   
+            margin-bottom: 15px;   
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);   
+            border-top-left-radius: 5px;   
+            border-top-right-radius: 25px;   
+            border-bottom-left-radius: 25px;   
+            border-bottom-right-radius: 25px;   
+        }   
+        .typing-indicator span {   
+            height: 8px;   
+            width: 8px;   
+            background-color: #999;   
+            border-radius: 50%;   
+            display: inline-block;   
+            margin: 0 2px;   
+            animation: typing 1.4s infinite;   
+        }   
+        .typing-indicator span:nth-child(2) {   
+            animation-delay: 0.2s;   
+        }   
+        .typing-indicator span:nth-child(3) {   
+            animation-delay: 0.4s;   
+        }   
+        @keyframes typing {   
+            0%, 60%, 100% {   
+                transform: translateY(0);   
+                opacity: 0.7;   
+            }   
+            30% {   
+                transform: translateY(-10px);   
+                opacity: 1;   
+            }   
+        }   
+        .app-store-btn {   
+            background: var(--verde-claro) !important;   
+            border-color: var(--verde-claro) !important;   
+        }   
+        /* Estilos para o FAQ */   
+        .faq-section {   
+            background: var(--fundo-gradiente-suave); /* ALTERADO: Gradiente verde suave */  
+        }   
+        .faq-section .accordion-button {   
+            background-color: var(--verde-igreen);   
+            color: white;   
+            font-weight: bold;   
+            border-bottom: 1px solid rgba(255,255,255,0.1);   
+            padding: 15px 20px; /* Mais padding */   
+            font-size: 1.1rem;   
+        }   
+        .faq-section .accordion-button:not(.collapsed) {   
+            background-color: var(--verde-claro);   
+            color: white;   
+        }   
+        .faq-section .accordion-button:focus {   
+            box-shadow: 0 0 0 0.25rem rgba(44, 122, 95, 0.5);   
+            border-color: transparent; /* Remove borda azul nativa do focus */   
+        }   
+        .faq-section .accordion-item {   
+            border: none;   
+            margin-bottom: 12px; /* Espaçamento maior entre os itens */   
+            border-radius: 10px; /* Mais arredondado */   
+            overflow: hidden;   
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08); /* Sombra mais suave */   
+        }   
+        .faq-section .accordion-body {   
+            background-color: var(--fundo-claro-claro); /* ALTERADO: Fundo verde claro sólido */  
+            color: #333;   
+            border-top: 1px solid var(--borda-faq);   
+            padding: 20px; /* Mais padding */   
+            line-height: 1.6;   
+        }   
+        /* Alteração para usar apenas um ícone de seta para baixo e rotacioná-lo */   
+        .faq-section .accordion-button::after {   
+            font-family: "Font Awesome 6 Free";   
+            font-weight: 900;   
+            content: "\f078";   
+            float: right;   
+            transition: transform 0.2s ease-in-out;   
+            transform: rotate(0deg);   
+            font-size: 0.9em;   
+        }   
+        .faq-section .accordion-button:not(.collapsed)::after {   
+            transform: rotate(180deg);   
+        }   
+        .faq-section .accordion-icon {   
+            display: none;   
+        }   
+        /* Caixa de texto sobre iGreen Energy */   
+        .igreen-about-box {   
+            background-color: #e6f7ef; /* Tom de verde claro */   
+            border: 1px solid var(--verde-claro);   
+            border-radius: 10px; /* Mais arredondado */   
+            padding: 30px; /* Mais padding */   
+            margin-top: 25px;   
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08); /* Sombra mais suave */   
+            color: #333;   
+            text-align: justify;   
+        }   
+        .igreen-about-box p {   
+            margin-bottom: 1.2em; /* Mais espaçamento entre parágrafos */   
+            line-height: 1.7; /* Mais espaçamento de linha */   
+            font-size: 1.05rem;   
+        }   
+        /* Estilo para a nova seção de benefícios */   
+        .benefits-igreen-club {   
+            background-color: #f0fdf4; /* Um verde bem clarinho */   
+            border: 1px solid var(--verde-claro);   
+            border-radius: 10px; /* Mais arredondado */   
+            padding: 25px; /* Mais padding */   
+            margin-top: 25px;   
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);   
+        }   
+        .benefits-igreen-club h4 {   
+            color: var(--verde-igreen);   
+            margin-bottom: 18px;   
+            display: flex;   
+            align-items: center;   
+            font-size: 1.4rem;   
+        }   
+        .benefits-igreen-club h4 i {   
+            margin-right: 12px;   
+            font-size: 1.4em;   
+            color: var(--laranja-igreen); /* Ícone laranja para destaque */   
+        }   
+        .benefits-igreen-club ul {   
+            padding-left: 25px;   
+            list-style: none;   
+        }   
+        .benefits-igreen-club ul li {   
+            margin-bottom: 10px;   
+            line-height: 1.5;   
+            display: flex;   
+            align-items: flex-start;   
+            font-size: 1.05rem;   
+        }   
+        .benefits-igreen-club ul li i {   
+            color: var(--verde-claro);   
+            margin-right: 10px;   
+            margin-top: 5px;   
+            font-size: 1.1em;   
+        }   
+        /* Estilos para as novas imagens */   
+        .info-image {   
+            max-width: 100%;   
+            height: auto;   
+            border-radius: 10px;   
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* Sombra mais forte */   
+            margin-bottom: 40px; /* Espaço abaixo da imagem */   
+        }   
+        /* RESPONSIVO PARA CELULAR - TÍTULO EM 1 LINHA */   
+        @media (max-width: 768px) {   
+            .header-image h1 {   
+                font-size: 2.2rem !important; /* Ajuste para caber em telas menores */   
+                white-space: normal !important; /* Permite quebrar linha em mobile */   
+            }   
+            .header-logo {   
+                top: 10px;   
+                left: 10px;   
+            }   
+            .header-logo img {   
+                max-height: 60px;   
+            }   
+            .chatbot-toggle {   
+                width: 55px;   
+                height: 55px;   
+                font-size: 24px;   
+                bottom: 20px;   
+                right: 20px;   
+            }   
+            .chatbot-container {   
+                width: 90%;   
+                height: 450px;   
+                bottom: 80px;   
+                right: 5%;   
+                left: 5%;   
+                margin: auto;   
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 85px; /* Ajustado para o lado do chatbot em mobile */
+            }
+            
+            .developer-credits, .developer-link {
+                font-size: 0.6rem; /* Ainda menor em mobile */
+            }
+        }   
+        /* NOVOS ESTILOS PARA A SEÇÃO DE GALERIA IGREEN */   
+        .igreen-gallery-section {   
+            padding: 70px 0; /* Mais padding */   
+            background: var(--fundo-gradiente-suave); /* ALTERADO: Gradiente verde suave */  
+        }   
+        .igreen-gallery-item {   
+            background: var(--fundo-gradiente-card); /* ALTERADO: Gradiente sutil para cards */  
+            border-radius: 12px; /* Mais arredondado */   
+            padding: 30px; /* Mais padding */   
+            margin-bottom: 30px;   
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); /* Sombra mais forte */   
+            height: 100%;   
+            display: flex;   
+            flex-direction: column;   
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Efeito de hover */   
+        }   
+        .igreen-gallery-item:hover {   
+            transform: translateY(-5px); /* Levantar no hover */   
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15); /* Sombra mais intensa no hover */   
+        }   
+        .igreen-gallery-image {   
+            width: 100%;   
+            height: 250px; /* Altura fixa para imagens na galeria, um pouco maior */   
+            object-fit: contain;   
+            background-color: #f0fdf4;   
+            border-radius: 10px;   
+            margin-bottom: 25px;   
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);   
+        }   
+        .igreen-gallery-title {   
+            color: var(--verde-igreen);   
+            font-size: 1.6rem;   
+            font-weight: bold;   
+            text-transform: uppercase;   
+            margin-bottom: 18px;   
+            text-align: center;   
+        }   
+        .igreen-gallery-text {   
+            color: #555;   
+            line-height: 1.8; /* Aumentado espaçamento de linha */   
+            font-size: 1.05rem;   
+            text-align: justify;   
+            flex-grow: 1;   
+        }   
+        .igreen-gallery-text p {   
+            margin-bottom: 1em;   
+        }   
+        .igreen-gallery-section .lead-custom {   
+            font-size: 1.35rem; /* Subtítulo maior */   
+            color: #666;   
+            margin-top: -15px;   
+            margin-bottom: 40px;   
+        }   
+        /* BOTÕES PERSONALIZADOS para harmonizar com a marca */   
+        .btn-warning {   
+            background-color: var(--laranja-igreen) !important;   
+            border-color: var(--laranja-igreen) !important;   
+            color: white;   
+            font-weight: bold;   
+            padding: 15px 35px; /* Aumentar padding */   
+            font-size: 1.2rem; /* Aumentar tamanho da fonte */   
+            border-radius: 8px;   
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;   
+        }   
+        .btn-warning:hover {   
+            background-color: #e67e00 !important;   
+            border-color: #e67e00 !important;   
+            transform: translateY(-2px); /* Efeito de levantar */   
+        }   
+        .btn-success {   
+            background-color: var(--verde-claro) !important;   
+            border-color: var(--verde-claro) !important;   
+            color: white;   
+            font-weight: bold;   
+            padding: 15px 35px;   
+            font-size: 1.2rem;   
+            border-radius: 8px;   
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;   
+        }   
+        .btn-success:hover {   
+            background-color: #008f4c !important;   
+            border-color: #008f4c !important;   
+            transform: translateY(-2px);   
+        }   
+        /* Efeito de hover para cards de vídeo */   
+        .card {   
+            background: var(--fundo-gradiente-card); /* ALTERADO: Gradiente sutil para os cards de vídeo */  
+            border: none; /* Removendo borda padrão do Bootstrap */  
+        }   
+        .card.transform-on-hover {   
+            transition: transform 0.3s ease, box-shadow 0.3s ease;   
+        }   
+        .card.transform-on-hover:hover {   
+            transform: translateY(-5px);   
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);   
+        }   
+        /* Seção de Contato */   
+        .contact-section {   
+            background-color: var(--verde-igreen); /* Fundo verde iGreen */   
+            padding: 60px 0;   
+        }   
+        .contact-section h2, .contact-section p {   
+            color: white;   
+        }   
+        .contact-section .btn-warning {   
+            background-color: var(--laranja-igreen) !important;   
+            border-color: var(--laranja-igreen) !important;   
+        }   
+        .contact-section .btn-warning:hover {   
+            background-color: #e67e00 !important;   
+            border-color: #e67e00 !important;   
+        }   
+        /* ESTILOS PARA A NOVA SEÇÃO DE VERIFICAÇÃO DE ATUAÇÃO */  
+        #verificar-atuacao {   
+            background: var(--fundo-gradiente-suave); /* ALTERADO: Gradiente verde suave */  
+            border-top: 2px solid var(--verde-claro);   
+            border-bottom: 2px solid var(--verde-claro);   
+        }   
+        #verificar-atuacao .form-control, #verificar-atuacao .form-select {   
+            border-radius: 50px;   
+            border: 2px solid #e0e0e0;   
+            padding: 12px 20px;   
+            font-size: 1rem;   
+            transition: border-color 0.3s, box-shadow 0.3s;   
+        }   
+        #verificar-atuacao .form-control:focus, #verificar-atuacao .form-select:focus {   
+            border-color: var(--verde-claro);   
+            box-shadow: 0 0 0 0.2rem rgba(0, 168, 89, 0.25);   
+        }   
+        #resultado-atuacao {   
+            display: none; /* Escondido por padrão */   
+            padding: 25px;   
+            border-radius: 15px;   
+            margin-top: 20px;   
+            border: 2px solid transparent;   
+            transition: all 0.4s ease;   
+            opacity: 0;   
+            transform: translateY(20px);   
+        }   
+        #resultado-atuacao.show {   
+            display: block;   
+            opacity: 1;   
+            transform: translateY(0);   
+        }   
+        .resultado-sucesso {   
+            background-color: #d4edda;   
+            border-color: var(--verde-claro);   
+            color: #155724;   
+        }   
+        .resultado-erro {   
+            background-color: #f8d7da;   
+            border-color: #f5c6cb;   
+            color: #721c24;   
+        }   
+        #resultado-atuacao h3 {   
+            margin-bottom: 15px;   
+            font-weight: bold;   
+        }   
+        #resultado-atuacao p {   
+            margin-bottom: 20px;   
+            font-size: 1.1rem;   
+        }   
+        /* Estilo para o container do loading spinner */   
+        .loading-spinner-container {   
+            text-align: center;   
+            padding: 40px 20px;   
+            color: var(--verde-igreen);   
+        }   
+        .loading-spinner-container i {   
+            font-size: 3rem;   
+        }   
+        
+        /* ESTILOS PARA O MENU DE NAVEGAÇÃO */
+        .navbar-igreen {
+            background-color: var(--verde-igreen);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0;
+        }
+        
+        .navbar-igreen .navbar-nav .nav-link {
+            color: white;
+            font-weight: 500;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-igreen .navbar-nav .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--laranja-igreen);
+        }
+        
+        .navbar-igreen .navbar-toggler {
+            border-color: rgba(255,255,255,0.3);
+        }
+        
+        .navbar-igreen .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        
+        /* ESTILOS PARA O MENU NO RODAPÉ */
+        .footer-nav {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-nav .nav-link {
+            color: white;
+            padding: 5px 15px;
+            margin: 0 5px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-nav .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: var(--laranja-igreen);
+        }
+        
+        /* ESTILOS PARA O BOTÃO DE RETORNAR AO TOPO */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;    /* Alinhado com o botão do chatbot */
+            right: 105px;    /* Posicionado ao lado do botão do chatbot (30px margem + 65px botão + 10px espaço) */
+            width: 45px;     /* Tamanho reduzido para um visual mais discreto */
+            height: 45px;
+            background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro semi-transparente */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); /* Sombra mais suave e profissional */
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Borda sutil para dar destaque */
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--verde-igreen); /* Muda para a cor principal da marca no hover */
+            transform: translateY(-3px); /* Levanta um pouco no hover */
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4); /* Intensifica a sombra no hover */
+        }
+        
+        .back-to-top i {
+            font-size: 18px; /* Ícone proporcional ao novo tamanho do botão */
+        }
+        
+        /* Estilo para o texto de aviso do chatbot */
+        .chatbot-disclaimer {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 5px;
+            text-align: center;
+        }
+    </style>   
+</head>   
+<body>   
+    <!-- Top Bar com Redes Sociais -->   
+    <div class="top-bar d-none d-md-block">   
+        <div class="container d-flex justify-content-end align-items-center">   
+            <div class="social-icons">                
+            </div>   
+        </div>   
+    </div>   
+    
+    <!-- MENU DE NAVEGAÇÃO NO TOPO -->
+    <nav class="navbar navbar-expand-lg navbar-igreen sticky-top">
+        <div class="container">
+            <!-- 
+            ================================================================
+            LOGO DA IGREEN ENERGY NA BARRA DE NAVEGAÇÃO
+            ================================================================
+            
+            Este é o logo que aparece na barra de navegação fixa no topo da página.
+            Você pode substituir por sua própria imagem:
+            
+            1. Para manter a imagem atual: não precisa alterar nada
+            2. Para usar sua própria imagem: substitua o caminho abaixo
+            3. Dimensões recomendadas: altura 40px (ajustável no atributo height)
+            4. Formato recomendado: PNG com fundo transparente para melhor visualização
+            
+            Exemplo de substituição:
+            <img src="images/seu-logo-navbar.png" alt="Logo iGreen Energy" height="40">
+            ou
+            <img src="https://seusite.com/images/logo-navbar.jpg" alt="Logo iGreen Energy" height="40">
+            -->
+            <a class="navbar-brand text-white fw-bold" href="#header-image">
+                <img src="images/logoiGreencirculo.png" alt="Logo iGreen Energy" height="40">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#videos">Vídeos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#igreen-gallery">Galeria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobre-nos.html">Sobre Nós</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#info-images">Como Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#verificar-atuacao">Verificar Atuação</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ✅ HEADER COM IMAGEM WIX DA IGREEN ENERGY -->   
+    <section id="header-image" class="header-image">   
+        <div class="header-logo">   
+            <!-- 
+            ================================================================
+            LOGO PRINCIPAL DA IGREEN ENERGY (TOPO DA PÁGINA)
+            ================================================================
+            
+            Este é o logo principal que aparece sobre a imagem de fundo do header.
+            Você pode substituir por sua própria imagem:
+            
+            1. Para manter a imagem atual: não precisa alterar nada
+            2. Para usar sua própria imagem: substitua o caminho abaixo
+            3. Dimensões recomendadas: altura máxima 75px (ajustável no CSS)
+            4. Formato recomendado: PNG com fundo transparente para melhor visualização
+            
+            Exemplo de substituição:
+            <img src="images/seu-logo-principal.png" alt="Logo Principal iGreen Energy">
+            ou
+            <img src="https://seusite.com/images/logo-principal.jpg" alt="Logo Principal">
+            -->
+            <img src="images/logo-igreen.png" alt="Logo Principal iGreen Energy">   
+        </div>   
+        <div class="header-overlay text-white">   
+            <div class="container">   
+                <h1 class="fw-bold mb-4">Economize até <span class="text-warning">2 contas</span> de energia por ano!</h1>   
+                <p class="lead mb-5 fw-light">Junte-se aos mais de <strong>120 mil clientes satisfeitos</strong> e faça a diferença no planeta.</p>   
+                <!-- 
+                ================================================================
+                LINK DE CADASTRO - NÃO PRECISA ALTERAR
+                ================================================================
+                
+                Este link já aponta diretamente para o site da iGreen Energy
+                e não precisa ser alterado ao subir o site para a web.
+                O target="_blank" garante que abrirá em nova aba.
+                -->
+                <a href="https://digital.igreenenergy.com.br/?id=109715&sendcontract=true" class="btn btn-warning btn-lg px-5 py-3 me-3 mb-2" target="_blank">   
+                    <i class="fas fa-solar-panel me-2"></i>QUERO ECONOMIZAR AGORA →   
+                </a>   
+            </div>   
+        </div>   
+    </section>   
+
+    <!-- VÍDEOS -->   
+    <section id="videos" class="py-5"> <!-- REMOVIDO: bg-light -->
+        <div class="container">   
+            <div class="row">   
+                <div class="col-12 text-center mb-5">   
+                    <h2 class="display-5 mb-4">ASSISTA E ENTENDA COMO FUNCIONA</h2>   
+                    <p class="lead text-muted">A energia solar por assinatura ao seu alcance, de forma simples e transparente.</p>   
+                </div>   
+            </div>   
+            <div class="row g-4 justify-content-center">   
+                <div class="col-md-6 col-lg-4">   
+                    <div class="card shadow-sm h-100 transform-on-hover">   
+                        <div class="ratio ratio-16x9">   
+                            <iframe src="https://www.youtube.com/embed/Ma8QN7x_d-E?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=1&controls=1" title="Vídeo 1" frameborder="0" allowfullscreen></iframe> 
+                        </div>   
+                        <div class="card-body">   
+                            <h5 class="card-title text-success fw-bold">O que é e como funciona?</h5>   
+                        </div>   
+                    </div>   
+                </div>   
+                <div class="col-md-6 col-lg-4">   
+                    <div class="card shadow-sm h-100 transform-on-hover">   
+                        <div class="ratio ratio-16x9">   
+                            <iframe src="https://www.youtube.com/embed/QYvsGFM5AT8?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=1&controls=1" title="Vídeo 2" frameborder="0" allowfullscreen></iframe>   
+                        </div>   
+                        <div class="card-body">   
+                            <h5 class="card-title text-success fw-bold">Benefícios da iGreen</h5>   
+                        </div>   
+                    </div>   
+                </div>   
+                <div class="col-md-6 col-lg-4">   
+                    <div class="card shadow-sm h-100 transform-on-hover">   
+                        <div class="ratio ratio-16x9">   
+                            <iframe src="https://www.youtube.com/embed/1L2J8clCR7I?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&disablekb=1&fs=1&controls=1" title="Vídeo 3" frameborder="0" allowfullscreen></iframe>   
+                        </div>   
+                        <div class="card-body">   
+                            <h5 class="card-title text-success fw-bold">Mais sobre iGreen</h5>   
+                        </div>   
+                    </div>   
+                </div>   
+            </div>   
+        </div>   
+    </section>
+   
+    <!-- NOVA SEÇÃO DE GALERIA IGREEN -->   
+    <section id="igreen-gallery" class="igreen-gallery-section">   
+        <div class="container">   
+            <div class="row text-center mb-5">   
+                <div class="col-12">   
+                    <h2 class="display-5" style="color: var(--verde-igreen) !important; text-transform: uppercase;">ENERGIA LIMPA, ECONOMIA REAL E BENEFICIOS TODOS OS MESES</h2>   
+                    <p class="lead-custom">Economize na conta de luz sem instalar placas solares e ainda aproveite vantagens exclusivas com o iGreen Club.</p>   
+                </div>   
+            </div>   
+            <div class="row g-4">   
+                <!-- PLACAS IGREEN ENERGY -->   
+                <div class="col-lg-4 col-md-6">   
+                    <div class="igreen-gallery-item">   
+                        <!-- 
+                        ================================================================
+                        IMPORTANTE: CAMINHO DAS IMAGENS - AJUSTE NECESSÁRIO AO SUBIR PARA O SERVIDOR
+                        ================================================================
+                        
+                        Verifique se o caminho desta imagem está correto após subir o site.
+                        Se necessário, ajuste o caminho relativo ou use URL absoluta.
+                        -->
+                        <img src="images/placasigreenenergy.jpg" alt="Fazendas Solares iGreen Energy" class="img-fluid igreen-gallery-image">   
+                        <h3 class="igreen-gallery-title">FAZENDAS SOLARES: ENERGIA LIMPA PARA TODOS</h3>   
+                        <div class="igreen-gallery-text">   
+                            <p>Energia limpa gerada em fazendas solares no Brasil. Créditos aplicados diretamente na fatura, sem instalação ou custos. Economia, praticidade e redução de carbono.</p>   
+                        </div>   
+                    </div>   
+                </div>   
+   
+                <!-- IGREEN ECONOMIA -->   
+                <div class="col-lg-4 col-md-6">   
+                    <div class="igreen-gallery-item">   
+                        <!-- 
+                        ================================================================
+                        IMPORTANTE: CAMINHO DAS IMAGENS - AJUSTE NECESSÁRIO AO SUBIR PARA O SERVIDOR
+                        ================================================================
+                        
+                        Verifique se o caminho desta imagem está correto após subir o site.
+                        Se necessário, ajuste o caminho relativo ou use URL absoluta.
+                        -->
+                        <img src="images/igreeneconomia.jpg" alt="Economia Garantida iGreen Energy" class="img-fluid igreen-gallery-image">   
+                        <h3 class="igreen-gallery-title">ECONOMIA REAL SEM BUROCRACIA</h3>   
+                        <div class="igreen-gallery-text">   
+                            <p>Economia na conta de luz com a iGreen Energy, oferecendo até 15% de desconto mensal. Sem mudança de hábitos ou investimento inicial. Processo 100% digital, rápido e fácil, com os benefícios da energia solar aplicados direto na fatura.</p>   
+                        </div>   
+                    </div>   
+                </div>   
+   
+                <!-- IGREEN DESCONTO -->   
+                <div class="col-lg-4 col-md-12">   
+                    <div class="igreen-gallery-item">   
+                        <!-- 
+                        ================================================================
+                        IMPORTANTE: CAMINHO DAS IMAGENS - AJUSTE NECESSÁRIO AO SUBIR PARA O SERVIDOR
+                        ================================================================
+                        
+                        Verifique se o caminho desta imagem está correto após subir o site.
+                        Se necessário, ajuste o caminho relativo ou use URL absoluta.
+                        -->
+                        <img src="images/igreenclubgrandesmrcas.jpg" alt="Descontos iGreen Club" class="img-fluid igreen-gallery-image">   
+                        <h3 class="igreen-gallery-title">IGREEN CLUB: SEU CLUBE DE BENEFÍCIOS</h3>   
+                        <div class="igreen-gallery-text">   
+                            <p>Ao se cadastrar para obter até 15% de desconto na conta de energia com a iGreen Energy, você ganha acesso gratuito ao iGreen Club, o maior clube de benefícios sustentável do Brasil. Este clube oferece descontos de até 90% em milhares de estabelecimentos.</p>   
+                        </div>   
+                    </div>   
+                </div>   
+            </div>   
+        </div>   
+    </section>   
+   
+    <!-- SOBRE -->   
+    <section id="sobre" class="py-5">   
+        <div class="container">   
+            <div class="row align-items-start g-5">   
+                <div class="col-lg-6">   
+                    <h2 class="display-5 mb-4">SOBRE A IGREEN ENERGY</h2>   
+                    <p class="text-muted mb-4">Para informações sobre nossa plataforma como Licenciado Autorizado, <a href="sobre-nos.html" class="text-decoration-none" style="color: var(--verde-claro); font-weight: bold;">clique aqui para acessar a página "Sobre Nós"</a>.</p>
+                    <div class="igreen-about-box">   
+                        <p>A iGreen Energy é uma empresa brasileira que atua na democratização do acesso à energia limpa e renovável por meio do modelo de geração compartilhada, conectando fazendas solares à rede das distribuidoras de energia. Como Licenciado Autorizado iGreen Energy, esta página tem a finalidade de apresentar e intermediar o acesso às soluções oferecidas pela empresa, que permitem ao consumidor aderir a um modelo de assinatura simples, sem necessidade de obras, instalação de equipamentos ou investimentos iniciais.</p>   
+                        <p>Por meio desse modelo, é possível obter uma economia de até 15% na conta de luz, conforme as regras da geração distribuída e da concessionária local, com a compensação da energia ocorrendo diretamente na fatura. A iGreen Energy atua em mais de 20 estados e Distrito Federal, atendendo milhares de clientes e promovendo a sustentabilidade, enquanto este Licenciado oferece orientação, atendimento e suporte comercial para quem deseja participar dessa alternativa de energia limpa.</p>   
+                    </div>   
+                    <!-- 
+                    ================================================================
+                    LINK DE CADASTRO - NÃO PRECISA ALTERAR
+                    ================================================================
+                    
+                    Este link já aponta diretamente para o site da iGreen Energy
+                    e não precisa ser alterado ao subir o site para a web.
+                    O target="_blank" garante que abrirá em nova aba.
+                    -->
+                    <a href="https://digital.igreenenergy.com.br/?id=109715&sendcontract=true" class="btn btn-warning btn-lg px-5 py-3 mb-3 mt-5" target="_blank">   
+                        <i class="fas fa-solar-panel me-2"></i>COMECE A ECONOMIZAR - CADASTRE-SE  
+                    </a>   
+                </div>   
+                <div class="col-lg-6">   
+                    <h3 class="h4 mb-3">Por que se cadastrar na iGreen Energy?</h3>   
+                    <ul class="list-unstyled">   
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Economia até 15% sem equipamentos</li>   
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Sem obras ou instalação</li>   
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Todo Brasil 20+ estados e Distrito Federal</li>   
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Energia 100% limpa</li>   
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Veja mais vantagens para quem faz seu cadastro com um Licenciado autorizado Igreen Energy</li>   
+                    </ul>   
+                    <!-- Nova seção para os benefícios do iGreen Club -->   
+                    <div class="benefits-igreen-club mt-4">   
+                        <h4><i class="fas fa-gem"></i>Após se cadastrar com um de nossos Licenciados autorizados iGreen Energy você receberá as vantagens do - iGreen Club!</h4>   
+                        <p class="lead"><strong>O maior clube de benefícios sustentável do Brasil!</strong></p>   
+                        <p>Além de pagar menos na sua energia, você também tem mais um novo jeito de economizar, aproveitando vantagens exclusivas, experiências imperdíveis e preços especiais no iGreen Club.</p>   
+                        <ul>   
+                            <li><i class="fas fa-tag"></i><strong> Mais de 60.000 estabelecimentos </strong> Em todo o Brasil (Drogasil, Droga Raia, Magazine Luiza, Domino's, Netshoes, supermercados, farmácias, restaurantes e muito mais!)</li>   
+                            <li><i class="fas fa-percentage"></i><strong> Descontos até 90% </strong> Em mais de 600.000 produtos e serviços.</li>   
+                            <li><i class="fas fa-star"></i><strong> Acesso GRÁTIS </strong> Para clientes ativos da Conexão Green, basta se cadastrar, não perca essa oportunidade.</li>   
+                        </ul>   
+                        <p class="mb-0 fw-bold text-success">   
+                            <!-- 
+                            ================================================================
+                            LINK DE CADASTRO - NÃO PRECISA ALTERAR
+                            ================================================================
+                            
+                            Este link já aponta diretamente para o site da iGreen Energy
+                            e não precisa ser alterado ao subir o site para a web.
+                            O target="_blank" garante que abrirá em nova aba.
+                            -->
+                            <a href="https://digital.igreenenergy.com.br/?id=109715&sendcontract=true" class="text-decoration-none" style="color: var(--verde-claro) !important;" target="_blank">   
+                                💰 <em>Clique aqui e economize até 15% na sua conta de energia com a iGreen!</em>   
+                            </a>   
+                        </p>   
+                    </div>   
+                </div>   
+            </div>   
+        </div>   
+    </section>   
+   
+    <!-- Seção para as imagens "comofuncionaigreen" e "mapaigreen" -->   
+    <section id="info-images" class="py-5"> <!-- REMOVIDO: bg-light -->
+        <div class="container text-center">   
+            <h2 class="display-5 mb-4">Como Funciona a iGreen Energy</h2>   
+            <p class="lead text-muted mb-5">Entenda o ciclo da energia limpa iGreen até a sua casa.</p>   
+            <div class="row justify-content-center">   
+                <div class="col-lg-8 col-md-10 mb-5">   
+                    <!-- 
+                    ================================================================
+                    IMPORTANTE: CAMINHO DAS IMAGENS - AJUSTE NECESSÁRIO AO SUBIR PARA O SERVIDOR
+                    ================================================================
+                    
+                    Verifique se o caminho desta imagem está correto após subir o site.
+                    Se necessário, ajuste o caminho relativo ou use URL absoluta.
+                    -->
+                    <img src="images/comofuncionaigreen.jpg" alt="Como funciona a iGreen Energy" class="img-fluid info-image">   
+                </div>   
+                <div class="col-lg-8 col-md-10 mb-4">   
+                    <h2 class="display-5 mb-4">Mapa de Atuação</h2>   
+                    <p class="lead text-muted mb-5">Confira os Estados do Brasil onde a iGreen Energy atua!</p>   
+                    <!-- 
+                    ================================================================
+                    IMPORTANTE: CAMINHO DAS IMAGENS - AJUSTE NECESSÁRIO AO SUBIR PARA O SERVIDOR
+                    ================================================================
+                    
+                    Verifique se o caminho desta imagem está correto após subir o site.
+                    Se necessário, ajuste o caminho relativo ou use URL absoluta.
+                    -->
+                    <img src="images/mapaiGreen.avif" alt="Mapa de atuação da iGreen Energy" class="img-fluid info-image">   
+                </div>   
+            </div>   
+        </div>   
+    </section>   
+   
+    <!-- FAQ - Perguntas Frequentes -->   
+    <section id="faq" class="py-5 faq-section">   
+        <div class="container">   
+            <div class="row">   
+                <div class="col-12 text-center mb-5">   
+                    <h2 class="display-5 mb-4">Perguntas Frequentes</h2>   
+                    <p class="lead text-muted">Tire suas dúvidas sobre a iGreen Energy e como economizar na sua conta de luz.</p>   
+                </div>   
+            </div>   
+            <div class="row justify-content-center">   
+                <div class="col-lg-8">   
+                    <div class="accordion" id="faqAccordion">   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingOne">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">   
+                                    1. O que é a iGreen Energy e como ela funciona?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    A iGreen Energy é uma empresa que democratiza a energia limpa por assinatura. Gerando energia elétrica em fazendas solares e injetando na rede da distribuidora local. Essa energia limpa é então "emprestada" aos seus clientes, gerando créditos que se traduzem em descontos na sua conta de luz, sem a necessidade de obras ou instalações em sua propriedade.   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingTwo">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">   
+                                    2. Quanto posso economizar com a iGreen Energy?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    "Clientes participantes do programa iGreen Energy podem obter economia de até 15% na conta de energia elétrica, calculada sobre o consumo mensal em kWh. A economia está vinculada às condições do plano contratado e à disponibilidade do programa na região, não sendo necessária a instalação de placas solares, investimento inicial ou taxa de adesão. O licenciado atua como intermediador do cadastro e suporte ao cliente junto à iGreen Energy."   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingThree">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">   
+                                    3. Preciso instalar painéis solares na minha casa ou empresa?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    "Não. Um dos benefícios do programa iGreen Energy é a possibilidade de adesão sem a necessidade de obras ou instalação de equipamentos no imóvel. A energia é gerada em usinas solares parceiras da iGreen Energy e compensada por meio da rede elétrica da distribuidora local, sem impacto físico na propriedade do cliente."   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingFour">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">   
+                                    4. Quais documentos são necessários para fazer o cadastro e participar do programa?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    Para solicitar a adesão ao programa iGreen Energy, é necessário apresentar um documento de identificação com foto (RG ou CNH) e CPF, no caso de pessoa física, ou CNPJ, no caso de pessoa jurídica, todos do titular da conta de energia elétrica. Também é solicitada uma fatura recente de energia, preferencialmente dos últimos dois meses. O processo de cadastro é realizado de forma digital, seguindo os procedimentos definidos pela iGreen Energy.   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingFive">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">   
+                                    5. A iGreen Energy atende em todo o Brasil?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    A iGreen Energy possui atuação em diversos estados brasileiros e no Distrito Federal, com expansão contínua de suas operações. A disponibilidade do programa pode variar de acordo com a região e a distribuidora de energia local. Para verificar se o benefício está disponível em sua localidade, é possível realizar uma simulação ou entrar em contato com um Licenciado Autorizado.   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingSix">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">   
+                                    6. Como recebo minha conta de luz e como visualizo o desconto?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#faqAccordion">   
+                                <div class="accordion-body">   
+                                    O cliente continua recebendo normalmente a fatura de energia elétrica emitida pela distribuidora local, na qual poderá constar a compensação referente à energia contratada no programa iGreen Energy, conforme regras aplicáveis. Paralelamente, é gerada uma cobrança correspondente à energia compensada pela iGreen Energy, que pode ser enviada por meios eletrônicos, incluindo WhatsApp ou e-mail, conforme os canais de comunicação disponibilizados no momento da adesão e de acordo com as práticas de envio de notificações definidas pela iGreen Energy e seus parceiros. No boleto emitido pela iGreen Energy, o cliente pode visualizar o valor da energia com o desconto aplicado e, quando disponível, o valor comparativo sem a adesão ao programa.   
+                                </div>   
+                            </div>   
+                        </div>   
+                        <div class="accordion-item">   
+                            <h2 class="accordion-header" id="headingSeven">   
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">   
+                                    7. Quanto tempo leva para começar a receber o desconto na conta de luz?   
+                                </button>   
+                            </h2>   
+                            <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                        <p>Após o envio da documentação necessária e sua validação no sistema da iGreen Energy, o processo segue os prazos estimados pelas partes envolvidas:</p>
+                        <ul>
+                        <li><strong>Até 10 dias úteis</strong> — análise e validação cadastral pela iGreen Energy.</li>
+                        <li><strong>Até 90 dias corridos</strong> — prazo estimado para homologação junto à distribuidora de energia local e início da compensação e do benefício de desconto.</li>
+                        <li><strong>Entre 90 e até 180 dias</strong> — prazo possível para que o desconto seja refletido integralmente na fatura ou na emissão de boletos com valores ajustados, considerando o ciclo de leitura e faturamento da distribuidora local.</li>
+                        </ul>
+                        <p>Os prazos apresentados são estimativas e podem variar conforme a distribuidora de energia, o ciclo de leitura e outras condições operacionais regulamentares. O Licenciado Autorizado atua no acompanhamento e suporte ao cliente durante todas as etapas.</p>
+                        </div>
+                    </div>  
+                  </div>   
+                 </div>   
+                </div>   
+               </div>   
+              </div>   
+             </div>   
+    </section>
+
+    <!-- ✅ NOVA SEÇÃO MOVIDA: VERIFIQUE SE A IGREEN ATUA EM SUA REGIÃO (Abaixo do FAQ) -->
+    <section id="verificar-atuacao" class="py-5">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-6 col-md-8">
+                    <h2 class="display-5 fw-bold mb-3">A iGreen Energy atua na sua região?</h2>
+                    <p class="lead text-muted mb-5">iGreen Energy está em mais de 20 estados e no Distrito Federal! Selecione seu estado para conferir a cobertura.</p>
+                    
+                    <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3">
+                        <select id="estado-select" class="form-select" aria-label="Selecione seu estado">
+                            <option value="" selected>Selecione seu estado</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                        <button class="btn btn-success btn-lg px-4" onclick="verificarAtuacao()">
+                            <i class="fas fa-search-location me-2"></i>VERIFICAR
+                        </button>
+                    </div>
+
+                    <div id="resultado-atuacao" class="text-start">
+                        <!-- O resultado será inserido aqui pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- CONTATO EXISTENTE - SERÁ MANTIDO PARA OS TELEFONES -->   
+    <section id="contato" class="py-5 contact-section">   
+        <div class="container text-center">   
+            <h2 class="display-4 fw-bold mb-4">AINDA COM DÚVIDAS URGENTES?</h2>   
+            <p class="lead mb-5">Fale diretamente com nossos Licenciados Autorizados iGreen Energy via WhatsApp.</p>   
+            <div class="row justify-content-center g-3">   
+                <div class="col-md-6 col-lg-4">   
+                    <a href="https://wa.me/5586995048782?text=Olá!%20Tenho%20dúvida%20sobre%20iGreen" class="btn btn-warning btn-lg px-4 py-3 w-100">   
+                        <i class="fab fa-whatsapp me-2"></i>(86) 99492-6034   
+                    </a>   
+                </div>   
+                <div class="col-md-6 col-lg-4">   
+                    <a href="https://wa.me/5586994779989?text=Olá!%20Tenho%20dúvida%20sobre%20iGreen" class="btn btn-warning btn-lg px-4 py-3 w-100">   
+                        <i class="fab fa-whatsapp me-2"></i>(86) 99504-8772   
+                    </a>   
+                </div>   
+            </div>   
+        </div>   
+    </section>   
+    <!-- FOOTER -->   
+    <footer class="text-center">   
+        <div class="container">   
+            <!-- MENU DE NAVEGAÇÃO NO RODAPÉ -->
+            <nav class="footer-nav">
+                <ul class="nav justify-content-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#header-image">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#videos">Vídeos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#igreen-gallery">Galeria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sobre-nos.html">Sobre Nós</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#info-images">Como Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#verificar-atuacao">Verificar Atuação</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contato">Contato</a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Redes Sociais no Rodapé -->   
+            <div class="social-icons mb-3">  
+                <!-- COLOQUEI COMO COMENTARIO NESTA PARTE POIS AS REDES SOCIAIS NÃO SERÃO USADAS NO MOMENTO-->  
+                <!-- <a href="https://www.facebook.com/profile.php?id=100007789277270" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a> -->  
+                <!-- <a href="#" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a> -->  
+                <!-- <a href="#" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a> -->                                
+            </div> 
+            <p>Entre em contato com um Licenciado Autorizado iGreen Energy por e-mail</p> 
+            <!-- E-mails no Rodapé -->  
+            <div class="footer-emails">   
+                <a href="mailto:ericojunio2019@outlook.com">ericojunio2019@outlook.com</a> | <a href="mailto:marciolimadaniel@gmail.com">marciolimadaniel@gmail.com</a>   
+            </div>   
+            <!-- Link para a Política de Privacidade (ADICIONADO) -->  
+            <div class="footer-bottom-info mt-3">  
+                <p class="mb-1">  
+                    <!-- 
+                    ================================================================
+                    IMPORTANTE: LINK PARA PÁGINA DE POLÍTICA DE PRIVACIDADE - AJUSTE NECESSÁRIO
+                    ================================================================
+                    
+                    Ao subir o site para a web, verifique se este link está correto.
+                    Se a página de política de privacidade estiver na mesma pasta,
+                    mantenha como está. Se estiver em outra pasta, ajuste o caminho.
+                    Exemplo: "outras-paginas/politica-de-privacidade.html"
+                    -->                   
+                    &copy; 2025 Este Site é operado por um <strong>Licenciado Autorizado Independente</strong> da iGreen Energy | Erico J.S. Lima. ID <strong>109715</strong>.
+                    <span class="mx-2">|</span>
+                    <a href="politica-de-privacidade.html" target="_blank" class="text-white text-decoration-none">Política de Privacidade</a>
+                    <p>A marca iGreen Energy é utilizada conforme sua Política de Uso de Marca</p>
+                </p>   
+                <!-- 
+                ================================================================
+                IMPORTANTE: LINK DO DESENVOLVEDOR - PODE MANTER COMO ESTÁ
+                ================================================================
+                
+                Este link aponta para o GitHub do desenvolvedor e pode ser mantido
+                como está, pois usa URL absoluta.
+                -->
+                <a href="https://novo-portfolio-marcio.com.br" target="_blank" class="developer-link"> &copy;Desenvolvido por MDaV Sistemas & Tecnologia</a>
+                <p class="developer-credits">Tecnologia inteligente para soluções reais</p>  
+            </div>   
+        </div>   
+    </footer>   
+    <!-- ✅ BOTÃO CHATBOT (VERDE) COM IDENTIDADE DE ROBÔ -->   
+    <button class="chatbot-toggle" onclick="toggleChatbot()" title="Assistente iGreenME">   
+        <i class="fas fa-robot"></i> <!-- Ícone de robô para identidade de robô -->   
+    </button>   
+    <!-- ✅ CHATBOT CORRIGIDO E FUNCIONANDO -->   
+    <div id="chatbot" class="chatbot-container">   
+        <div class="chatbot-header">   
+            <span>GreeMEBot - Assistente do Licenciado Autorizado, ID 109715</span>   
+            <button class="chatbot-close-btn" onclick="toggleChatbot()"><i class="fas fa-times"></i></button>   
+        </div>   
+        <div class="chatbot-messages" id="chatMessages">   
+            <div class="message bot-message">   
+                <strong>Olá, Eu sou o GreeMEBot, Assistente Virtual do Licenciado Autorizado iGreen Energy... Basta digitar: "CADASTRO", "DOCUMENTO", "APP", "BOLETOS", "COMO FUNCIONA" ou "PRAZOS" que eu te respondo rapidinho!.</strong>   
+            </div>   
+        </div>   
+        <div class="chatbot-input">   
+            <div class="input-group">   
+                <!-- MELHORIA: Alterado de input para textarea para permitir múltiplas linhas -->
+                <textarea id="chatInput" class="form-control" placeholder="Digite sua dúvida..." onkeypress="handleKeyPress(event)" rows="1"></textarea>
+                <button class="btn btn-success" onclick="sendMessage()">   
+                    <i class="fas fa-paper-plane"></i>   
+                </button>   
+            </div>
+            <div class="chatbot-disclaimer">
+                Assistente virtual de um Licenciado Independente da iGreen Energy.
+            </div>   
+        </div>   
+    </div>   
+    
+    <!-- BOTÃO DE RETORNAR AO TOPO -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+    
+    <!-- BOOTSTRAP JS -->   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>   
+   
+    <!-- 
+    ================================================================
+    SCRIPT PARA VERIFICAÇÃO DE ATUAÇÃO - NÃO PRECISA ALTERAR
+    ================================================================
+    
+    Este script funciona com caminhos relativos e não precisa ser alterado
+    ao subir o site para a web, desde que a estrutura de pastas seja mantida.
+    -->
+    <script>
+        // Lista de estados atendidos pela iGreen Energy (26 estados + DF)
+        const estadosAtendidos = [
+            'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 
+            'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 
+            'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
+        ];
+
+        function verificarAtuacao() {
+            const estadoSelecionado = document.getElementById('estado-select').value;
+            const resultadoDiv = document.getElementById('resultado-atuacao');
+            
+            // Limpa classes e conteúdo anteriores
+            resultadoDiv.className = '';
+            resultadoDiv.innerHTML = '';
+
+            // 1. Mostra o spinner de loading imediatamente
+            resultadoDiv.innerHTML = `
+                <div class="loading-spinner-container">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p class="mt-3">Verificando cobertura na sua região...</p>
+                </div>
+            `;
+            resultadoDiv.classList.add('show');
+
+            // 2. Simula um delay de 8 segundos antes de mostrar o resultado
+            setTimeout(() => {
+                if (!estadoSelecionado) {
+                    resultadoDiv.innerHTML = `
+                        <h3><i class="fas fa-exclamation-circle me-2"></i>Por favor, selecione um estado.</h3>
+                        <p>É necessário escolher um estado da lista para verificarmos a cobertura.</p>
+                    `;
+                    resultadoDiv.classList.add('resultado-erro');
+                } else {
+                    const atende = estadosAtendidos.includes(estadoSelecionado);
+
+                    if (atende) {
+                        resultadoDiv.innerHTML = `
+                            <h3><i class="fas fa-check-circle me-2"></i>Ótima notícia! Atendemos em sua região.</h3>
+                            <p>A iGreen Energy já está disponível no seu estado. Você está a um passo de economizar até 15% na sua conta de luz de forma simples e sustentável.</p>
+                            <!-- 
+                            ================================================================
+                            LINK DE CADASTRO - NÃO PRECISA ALTERAR
+                            ================================================================
+                            
+                            Este link já aponta diretamente para o site da iGreen Energy
+                            e não precisa ser alterado ao subir o site para a web.
+                            O target="_blank" garante que abrirá em nova aba.
+                            -->
+                            <a href="https://digital.igreenenergy.com.br/?id=109715&sendcontract=true" class="btn btn-warning btn-lg" target="_blank">
+                                <i class="fas fa-solar-panel me-2"></i>QUERO ECONOMIZAR AGORA!
+                            </a>
+                        `;
+                        resultadoDiv.classList.add('resultado-sucesso');
+                    } else {
+                        resultadoDiv.innerHTML = `
+                            <h3><i class="fas fa-times-circle me-2"></i>Ainda não estamos em sua região.</h3>
+                            <p>Estamos em constante expansão para levar energia limpa a todo o Brasil. Deixe seu e-mail para ser avisado assim que chegarmos aí!</p>
+                        `;
+                        resultadoDiv.classList.add('resultado-erro');
+                    }
+                }
+
+                // Rola a página suavemente até o resultado após ele aparecer
+                resultadoDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            }, 8000); // Delay de 8000ms = 8 segundos
+        }
+
+        // CORREÇÃO: O event listener para mudança no estado foi removido.
+        // A verificação agora só é acionada pelo clique no botão.
+    </script>
+   
+    <!-- 
+    ================================================================
+    SCRIPT DO CHATBOT - VERSÃO ROBUSTA COM BASE DE CONHECIMENTO
+    ================================================================
+    
+    Este script utiliza o arquivo chatbot-responses.js para respostas
+    detalhadas e completas sobre a iGreen Energy.
+-->
+<script src="chatbot-responses.js"></script>
+<script>   
+    // 🎯 INSTANCIAR CHATBOT COM CONHECIMENTO AVANÇADO
+    const chatbotKnowledge = new IGreenChatbotKnowledge();
+    let conversaAtiva = false;
+    
+    // 🎬 FUNÇÕES DO CHATBOT
+    function toggleChatbot() {   
+        const chatbotEl = document.getElementById('chatbot');   
+        const isVisible = chatbotEl.style.display === 'flex';   
+        chatbotEl.style.display = isVisible ? 'none' : 'flex';   
+        conversaAtiva = !isVisible;
+        
+        if (!isVisible) {   
+            if (!conversaAtiva) {
+                addMessage(`🤖 Olá! Eu sou o ${chatbotKnowledge.nomeChatbot}, assistente virtual do Licenciado Autorizado iGreen Energy ID 109715!
+
+Sou um assistente de IA treinado para ajudar com informações sobre a plataforma iGreen Energy.
+
+Posso ajudar com:
+• Cadastro e adesão
+• Documentos necessários  
+• Economia e benefícios
+• Cobertura na sua região
+• Prazos do processo
+• iGreen Club e vantagens
+• Suporte e contato
+
+Importante: Este site é operado por um Licenciado Autorizado e as informações aqui prestadas são de responsabilidade do licenciado.
+
+Por onde você gostaria de começar? 😊`, 'bot');
+            } else {   
+                addMessage(`👋 Olá novamente! Continue nossa conversa ou pergunte algo novo sobre a iGreen Energy!`, 'bot');   
+            }   
+        }   
+    }   
+    
+    // MELHORIA: Função para mostrar indicador de digitação
+    function showTypingIndicator() {
+        const messages = document.getElementById('chatMessages');
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'typing-indicator';
+        typingDiv.id = 'typing-indicator';
+        typingDiv.innerHTML = '<span></span><span></span><span></span>';
+        messages.appendChild(typingDiv);
+        messages.scrollTop = messages.scrollHeight;
+    }
+    
+    // MELHORIA: Função para remover indicador de digitação
+    function removeTypingIndicator() {
+        const typingIndicator = document.getElementById('typing-indicator');
+        if (typingIndicator) {
+            typingIndicator.remove();
+        }
+    }
+
+    function sendMessage() {   
+        const input = document.getElementById('chatInput');   
+        const mensagem = input.value.trim();   
+        if (!mensagem) return;   
+        
+        addMessage(mensagem, 'user');   
+        input.value = '';
+        input.style.height = 'auto';
+        
+        // Mostrar indicador de digitação
+        showTypingIndicator();
+        
+        // Processar mensagem com sistema robusto
+        setTimeout(() => {   
+            removeTypingIndicator();
+            const resposta = chatbotKnowledge.processarMensagem(mensagem);
+            addMessage(resposta, 'bot');   
+        }, 800 + Math.random() * 700); // Delay natural
+    }   
+    
+    function addMessage(texto, remetente) {   
+        const messages = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = `message ${remetente === 'user' ? 'user-message' : 'bot-message'}`;
+        
+        // Processar markdown básico para links
+        const textoFormatado = texto
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.*?)\*/g, '<em>$1</em>')
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" style="color: var(--verde-claro); font-weight: bold;">$1</a>')
+            .replace(/\n/g, '<br>');
+            
+        div.innerHTML = textoFormatado;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+    
+    function handleKeyPress(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    }
+    
+    // Auto ajuste de altura do textarea
+    document.addEventListener('DOMContentLoaded', function() {
+        const textarea = document.getElementById('chatInput');
+        
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+    });
+</script>
+    
+    <!-- 
+    ================================================================
+    RESUMO DAS ALTERAÇÕES NECESSÁRIAS AO SUBIR O SITE PARA A WEB
+    ================================================================
+    
+    1. IMAGENS: Verifique se os caminhos relativos (images/...) estão corretos
+       - Se mantiver a estrutura de pastas, não precisa alterar
+       - Se mudar a estrutura, ajuste os caminhos ou use URLs absolutas
+    
+    2. POLÍTICA DE PRIVACIDADE: Verifique se o link "politica-de-privacidade.html"
+       está correto para a nova estrutura do seu site
+    
+    3. LINKS EXTERNOS: Todos os outros links já usam URLs absolutas
+       e não precisam ser alterados (iGreen Energy, WhatsApp, YouTube, etc.)
+    
+    4. SCRIPTS: Os scripts funcionam com caminhos relativos e não precisam
+       ser alterados, desde que a estrutura de pastas seja mantida
+    ================================================================
+    -->
+</body>
+</html>
